@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Fira+Code:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080b14;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;overflow:hidden}
+
+.bg{position:fixed;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,#0f1a3a 0%,#080b14 70%)}
+.stars{position:fixed;inset:0;overflow:hidden}
+.star{position:absolute;border-radius:50%;animation:twinkle var(--d) ease-in-out infinite var(--delay)}
+@keyframes twinkle{0%,100%{opacity:var(--op);transform:scale(1)}50%{opacity:0.1;transform:scale(0.5)}}
+
+.scene{position:relative;z-index:10;padding:3rem 1rem;display:flex;align-items:center;justify-content:center;width:100%}
+
+.card-wrap{
+  position:relative;
+  width:420px;
+  filter:drop-shadow(0 0 60px rgba(99,102,241,0.15));
+}
+
+.card-glow{
+  position:absolute;inset:-2px;
+  border-radius:26px;
+  background:conic-gradient(from var(--angle,0deg),#6366f1,#8b5cf6,#ec4899,#06b6d4,#6366f1);
+  animation:spin 4s linear infinite;
+  opacity:0;
+  transition:opacity 0.4s;
+}
+.card-wrap:hover .card-glow{opacity:1}
+@property --angle{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes spin{to{--angle:360deg}}
+
+.card-glow-inner{
+  position:absolute;inset:2px;
+  border-radius:24px;
+  background:#0d1025;
+}
+
+.card{
+  position:relative;
+  background:linear-gradient(135deg,#0d1025 0%,#111827 50%,#0d1025 100%);
+  border-radius:24px;
+  border:1px solid rgba(99,102,241,0.2);
+  overflow:hidden;
+  z-index:2;
+}
+
+.card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(139,92,246,0.8),rgba(99,102,241,0.8),transparent);
+}
+
+.noise{
+  position:absolute;inset:0;
+  opacity:0.03;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events:none;
+}
+
+.orb{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(60px);
+  opacity:0.08;
+  pointer-events:none;
+  animation:float 8s ease-in-out infinite;
+}
+.orb1{width:200px;height:200px;background:#6366f1;top:-80px;right:-40px;animation-delay:0s}
+.orb2{width:160px;height:160px;background:#8b5cf6;bottom:-60px;left:-30px;animation-delay:-3s}
+.orb3{width:100px;height:100px;background:#06b6d4;top:40%;left:20%;animation-delay:-5s}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(10px,-15px)}}
+
+.card-header{
+  padding:1.5rem 1.5rem 1.2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+  position:relative;
+}
+
+.logo-wrap{display:flex;align-items:center;gap:12px}
+
+.logo-icon{
+  width:44px;height:44px;border-radius:12px;
+  background:linear-gradient(135deg,#6366f1,#8b5cf6);
+  display:flex;align-items:center;justify-content:center;
+  color:white;font-size:20px;
+  box-shadow:0 0 20px rgba(99,102,241,0.4),inset 0 1px 0 rgba(255,255,255,0.2);
+  transition:transform 0.3s cubic-bezier(.34,1.56,.64,1),box-shadow 0.3s;
+}
+.card-wrap:hover .logo-icon{transform:rotate(-8deg) scale(1.1);box-shadow:0 0 30px rgba(99,102,241,0.6),inset 0 1px 0 rgba(255,255,255,0.2)}
+
+.title-stack p:first-child{font-size:15px;font-weight:600;color:#f0f0ff;letter-spacing:-0.01em}
+.title-stack p:last-child{font-size:11px;color:rgba(160,160,200,0.6);margin-top:2px;font-family:'Fira Code',monospace}
+
+.badge-live{
+  display:flex;align-items:center;gap:6px;
+  padding:5px 12px;border-radius:100px;
+  background:rgba(16,185,129,0.1);
+  border:1px solid rgba(16,185,129,0.3);
+  font-size:11px;font-weight:500;color:#34d399;
+  letter-spacing:0.05em;
+}
+.dot-pulse{width:6px;height:6px;border-radius:50%;background:#34d399;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(52,211,153,0.4)}50%{opacity:0.5;box-shadow:0 0 0 4px transparent}}
+
+.card-body{padding:1.4rem 1.5rem 1.5rem;position:relative}
+
+.scopes-row{display:flex;gap:6px;margin-bottom:1.2rem;flex-wrap:wrap}
+.scope{
+  font-family:'Fira Code',monospace;
+  font-size:10px;font-weight:500;
+  padding:3px 10px;border-radius:6px;
+  background:rgba(99,102,241,0.12);
+  border:1px solid rgba(99,102,241,0.25);
+  color:#a5b4fc;
+  letter-spacing:0.05em;
+  transition:all 0.2s cubic-bezier(.34,1.56,.64,1);
+  cursor:default;
+}
+.scope:hover{transform:translateY(-3px) scale(1.08);background:rgba(99,102,241,0.22);border-color:rgba(99,102,241,0.5)}
+
+.field-label{font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:rgba(160,160,200,0.4);margin-bottom:8px}
+
+.key-box{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.07);
+  border-radius:12px;
+  padding:12px 14px;
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:1.2rem;
+  transition:border-color 0.2s,background 0.2s;
+}
+.key-box:hover{border-color:rgba(99,102,241,0.35);background:rgba(99,102,241,0.05)}
+
+.key-val{
+  flex:1;min-width:0;
+  font-family:'Fira Code',monospace;
+  font-size:12.5px;
+  color:#c7d2fe;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  transition:color 0.2s;
+}
+.key-val.masked{color:rgba(120,120,180,0.4);letter-spacing:0.08em}
+
+.icon-btn{
+  width:32px;height:32px;
+  border-radius:8px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;color:rgba(160,160,200,0.5);font-size:16px;
+  flex-shrink:0;
+  transition:all 0.2s;
+}
+.icon-btn:hover{background:rgba(99,102,241,0.15);border-color:rgba(99,102,241,0.4);color:#a5b4fc;transform:scale(1.1)}
+
+.btn-row{display:flex;gap:8px}
+.btn{
+  flex:1;height:42px;border-radius:10px;
+  font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:500;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;
+  border:none;transition:all 0.2s;
+}
+.btn:active{transform:scale(0.96)}
+.btn-outline{
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.1);
+  color:rgba(160,160,200,0.7);
+}
+.btn-outline:hover{border-color:rgba(99,102,241,0.5);color:#a5b4fc;background:rgba(99,102,241,0.08)}
+.btn-fill{
+  background:linear-gradient(135deg,#6366f1,#8b5cf6);
+  color:white;
+  box-shadow:0 4px 15px rgba(99,102,241,0.3);
+}
+.btn-fill:hover{box-shadow:0 6px 25px rgba(99,102,241,0.5);transform:translateY(-1px)}
+.btn-fill.success{background:linear-gradient(135deg,#059669,#10b981);box-shadow:0 4px 15px rgba(16,185,129,0.35)}
+
+.toast{
+  margin-top:10px;height:0;overflow:hidden;
+  border-radius:10px;
+  background:rgba(16,185,129,0.1);
+  border:1px solid rgba(16,185,129,0.25);
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  font-size:13px;font-weight:500;color:#34d399;
+  transition:height 0.25s ease,opacity 0.2s;opacity:0;
+}
+.toast.show{height:42px;opacity:1}
+
+.card-footer{
+  border-top:1px solid rgba(255,255,255,0.05);
+  padding:10px 1.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.foot-l{font-size:11px;color:rgba(120,120,170,0.5)}
+.foot-r{font-family:'Fira Code',monospace;font-size:11px;color:rgba(99,102,241,0.5)}
+
+.particles{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:24px}
+.particle{position:absolute;width:2px;height:2px;border-radius:50%;background:#6366f1;opacity:0;animation:rise var(--d) ease-in infinite var(--delay)}
+@keyframes rise{0%{opacity:0;transform:translateY(0) translateX(0)}10%{opacity:0.8}90%{opacity:0.2}100%{opacity:0;transform:translateY(-120px) translateX(var(--dx))}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="stars" id="stars"></div>
+<div class="scene">
+  <div class="card-wrap" id="wrap">
+    <div class="card-glow"></div>
+    <div class="card-glow-inner"></div>
+    <div class="card" id="card">
+      <div class="noise"></div>
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+      <div class="particles" id="particles"></div>
+
+      <div class="card-header">
+        <div class="logo-wrap">
+          <div class="logo-icon"><i class="ti ti-key" aria-hidden="true"></i></div>
+          <div class="title-stack">
+            <p>API Key</p>
+            <p>production · v1 · 2026</p>
+          </div>
+        </div>
+        <div class="badge-live">
+          <div class="dot-pulse"></div>
+          LIVE
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="scopes-row">
+          <span class="scope">read</span>
+          <span class="scope">write</span>
+          <span class="scope">admin</span>
+          <span class="scope">delete</span>
+        </div>
+
+        <div class="field-label">Secret key</div>
+        <div class="key-box">
+          <div class="key-val masked" id="ktext"></div>
+          <button class="icon-btn" onclick="toggle()" aria-label="Afficher la clé">
+            <i class="ti ti-eye" id="eye-ic" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-outline" onclick="toggle()">
+            <i class="ti ti-eye" id="rev-ic" aria-hidden="true"></i>
+            <span id="rev-lbl">Afficher</span>
+          </button>
+          <button class="btn btn-fill" id="cbtn" onclick="doCopy()">
+            <i class="ti ti-copy" id="cic" aria-hidden="true"></i>
+            <span id="clbl">Copier la clé</span>
+          </button>
+        </div>
+        <div class="toast" id="toast">
+          <i class="ti ti-circle-check" aria-hidden="true"></i>
+          Clé copiée dans le presse-papiers !
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <span class="foot-l" id="ftxt">Générée aujourd'hui</span>
+        <span class="foot-r" id="flen"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Stars
+const starsEl=document.getElementById('stars');
+for(let i=0;i<120;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  const size=Math.random()*2+0.5;
+  s.style.cssText=`width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;background:#fff;--op:${Math.random()*0.7+0.1};--d:${Math.random()*4+2}s;--delay:${-Math.random()*6}s`;
+  starsEl.appendChild(s);
+}
+
+// Particles
+const pWrap=document.getElementById('particles');
+for(let i=0;i<20;i++){
+  const p=document.createElement('div');
+  p.className='particle';
+  p.style.cssText=`left:${Math.random()*100}%;bottom:${Math.random()*20}%;--d:${Math.random()*3+2}s;--delay:${-Math.random()*5}s;--dx:${(Math.random()-0.5)*40}px`;
+  pWrap.appendChild(p);
+}
+
+const CH='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+let key='',shown=false;
+(()=>{
+  let r='sk-prod-';
+  for(let i=0;i<36;i++)r+=CH[Math.floor(Math.random()*CH.length)];
+  key=r;
+  const d=new Date();
+  document.getElementById('ftxt').textContent='Créée le '+d.toLocaleDateString('fr-FR',{day:'2-digit',month:'long',year:'numeric'});
+  document.getElementById('flen').textContent=key.length+' chars';
+  render();
+})();
+
+function mask(v){
+  return v.slice(0,8)+'·'.repeat(18)+v.slice(-4);
+}
+function render(){
+  const el=document.getElementById('ktext'),ei=document.getElementById('eye-ic'),ri=document.getElementById('rev-ic'),rl=document.getElementById('rev-lbl');
+  if(shown){el.textContent=key;el.classList.remove('masked');ei.className='ti ti-eye-off';ri.className='ti ti-eye-off';rl.textContent='Masquer'}
+  else{el.textContent=mask(key);el.classList.add('masked');ei.className='ti ti-eye';ri.className='ti ti-eye';rl.textContent='Afficher'}
+}
+function toggle(){shown=!shown;render()}
+function doCopy(){
+  const cp=()=>{const t=document.createElement('textarea');t.value=key;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t)};
+  if(navigator.clipboard)navigator.clipboard.writeText(key).catch(cp);else cp();
+  const btn=document.getElementById('cbtn');
+  btn.classList.add('success');
+  document.getElementById('clbl').textContent='Copié !';
+  document.getElementById('cic').className='ti ti-check';
+  document.getElementById('toast').classList.add('show');
+  setTimeout(()=>{
+    btn.classList.remove('success');
+    document.getElementById('clbl').textContent='Copier la clé';
+    document.getElementById('cic').className='ti ti-copy';
+    document.getElementById('toast').classList.remove('show');
+  },2600);
+}
+</script>
+</body>
+</html>
